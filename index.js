@@ -2,19 +2,24 @@ const express = require('express')
 
 const app = express()
 
-const PORT = 5000;
+const PORT = 5001;
 
-app.get('/', (req, res) => {
-    res.send("Home Page")
-})
-app.get('/about', (req, res) => {
-    res.send("About Page")
-})
+app.get('/users', (req, res) => {
 
-app.get('/contact', (req, res) => {
-    res.send("Contact Page")
+   res.json(
+      [
+         {
+            "Name": "Ajmal",
+            "Age": 25
+         },
+         {
+            "Name": "Arun",
+            "Age": 26
+         }
+      ]
+   )
 })
 
 app.listen(PORT, () => {
-    console.log(`Server Running  on ${PORT}`)
+   console.log(`Server Running  on ${PORT}`)
 })
