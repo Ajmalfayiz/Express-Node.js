@@ -1,8 +1,20 @@
+const express = require('express')
 
-const http=require('http')
+const app = express()
 
-const server=http.createServer((req,res)=>{
-   res.end('Hello world page 5000')
+const PORT = 5000;
+
+app.get('/', (req, res) => {
+    res.send("Home Page")
+})
+app.get('/about', (req, res) => {
+    res.send("About Page")
 })
 
-server.listen(5000)
+app.get('/contact', (req, res) => {
+    res.send("Contact Page")
+})
+
+app.listen(PORT, () => {
+    console.log(`Server Running  on ${PORT}`)
+})
