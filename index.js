@@ -17,9 +17,12 @@ let users = [
    }
 ]
 
+//get All users
+
 app.get('/users', (req, res) => {
    res.json(users)
 })
+//To get users by Id
 
 app.get('/users/:id', (req, res) => {
    const user_id = Number(req.params.id)
