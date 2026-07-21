@@ -3,8 +3,14 @@ const router = express.Router()
 
 let users1 = [
     {
+        "id": 1,
         "name": "Hana Fathima",
-        "age": 10
+        "age": 13
+    },
+    {
+        "id": 2,
+        "name": "Ziyana",
+        'age': 8
     }
 ]
 
