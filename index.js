@@ -9,13 +9,13 @@ app.use(express.json())
 let users = [
    {
       "id": 1,
-      "Name": "Ajmal",
-      "Age": 25
+      "name": "Ajmal",
+      "age": 25
    },
    {
       "id": 2,
-      "Name": "Arun",
-      "Age": 26
+      "name": "Arun",
+      "age": 26
    }
 ]
 //Get all user(GET Request)
@@ -57,12 +57,36 @@ app.post('/users/', (req, res) => {
    }
    users.push(newUser)
    console.log(req.body)
-   
+
    res.status(201).json({
       message: 'User Created Successfully'
    })
 })
 
+//Update User (PUT Request)
+
+app.put('/users/:id', (req, res) => {
+   const user_id = Number(req.params.id)
+   const { name, age } = req.body
+
+   const user = users.find(user => user.id === user_id)
+
+   if (!user) {
+      return res.status(404).json({
+         message: 'User Not Found'
+      })
+
+   }
+   console.log(user)
+   
+   user.name = name,
+   user.age = age
+
+
+   res.status(200).json({
+      message: 'User Updated Successfully'
+   })
+})
 app.listen(PORT, () => {
    console.log(`Server Running  on ${PORT}`)
 })
