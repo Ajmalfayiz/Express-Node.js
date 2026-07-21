@@ -1,23 +1,15 @@
+//used to view
+
 const express = require('express')
 const router = express.Router()
 
 const users = require('../models/userModel')
+const { getAllUsers } = require('../controllers/usereControllers')
 
-// let users1 = [
-//     {
-//         "id": 1,
-//         "name": "Hana Fathima",
-//         "age": 13
-//     },
-//     {
-//         "id": 2,
-//         "name": "Ziyana",
-//         'age': 8
-//     }
-// ]
+//GET All Users
+router.get('/', getAllUsers)
 
-router.get('/', (req, res) => {
-    res.status(200).json(users)
-})
+//GEt User by id
+router.get('/:id',getAllUsers)
 
 module.exports = router

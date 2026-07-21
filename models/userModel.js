@@ -1,3 +1,5 @@
+//models are used to connect to Database
+
 const router = require("../routes/userRoutes")
 
 let users = [
