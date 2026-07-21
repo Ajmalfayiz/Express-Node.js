@@ -12,12 +12,6 @@ app.get('/', (req, res) => {
 })
 
 
-// app.get('/users', (req, res) => {
-//    return res.status(200).json({
-//       message: 'User List....'
-//    })
-// })
-
 
 //Router
 app.use('/users', userRoutes)
