@@ -78,15 +78,17 @@ app.put('/users/:id', (req, res) => {
 
    }
    console.log(user)
-   
+
    user.name = name,
-   user.age = age
+      user.age = age
 
 
    res.status(200).json({
       message: 'User Updated Successfully'
    })
 })
+
+
 app.listen(PORT, () => {
    console.log(`Server Running  on ${PORT}`)
 })
