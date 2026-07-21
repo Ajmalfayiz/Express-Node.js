@@ -88,6 +88,24 @@ app.put('/users/:id', (req, res) => {
    })
 })
 
+//Delete User (DELETE Request)
+
+app.delete('/users/:id', (req, res) => {
+   const user_id = Number(req.params.id)
+   const index = users.findIndex(user => user.id === user_id)
+
+   if (index === -1) {
+      return res.status(404).json({
+         message: 'User Not Found'
+      })
+   }
+   users.splice(index, 1)
+
+   res.status(200).json({
+      message: 'User Deleted Successfully'
+   })
+   console.log(index)
+})
 
 app.listen(PORT, () => {
    console.log(`Server Running  on ${PORT}`)
