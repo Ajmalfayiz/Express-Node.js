@@ -13,6 +13,7 @@ const getUserById=(req,res)=>{
     const userId=Number(req.params.id)
 
     const user=users.find((user)=>user.id === userId)
+    console.log(user)
 
     if(!user){
         return res.status(404).json({

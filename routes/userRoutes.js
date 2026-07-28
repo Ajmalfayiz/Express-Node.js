@@ -4,7 +4,7 @@ const express = require('express')
 const router = express.Router()
 
 const users = require('../models/userModel')
-const { getAllUsers } = require('../controllers/usereControllers')
+const { getAllUsers } = require('../controllers/userControllers')
 
 //GET All Users
 router.get('/', getAllUsers)
