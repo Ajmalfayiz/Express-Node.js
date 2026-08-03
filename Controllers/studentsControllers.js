@@ -1,3 +1,4 @@
+const { message } = require("statuses")
 const Student = require("../models/studentModel")
 
 
@@ -118,13 +119,18 @@ const deleteStudent = async (req, res) => {
             })
         }
 
-        const student=await Student.findByIdAndDelete(studentId)
+        const student = await Student.findByIdAndDelete(studentId)
+        if (!student) {
+            return res.status(404).json({
+                message: "Student Not Found"
+            })
+        }
 
         res.status(200).json({
-            message:"Successfully Deleted Student"
+            message: "Successfully Deleted Student"
         })
 
-    } catch (error) { 
+    } catch (error) {
         res.status(500).json({
             message: error.message
         })
