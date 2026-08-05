@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-const StudentForm = ({handleSave}) => {
+const  StudentForm = ({handleSave}) => {
 
   const [name, setName] = useState("")
   const [age, setAge] = useState("")
