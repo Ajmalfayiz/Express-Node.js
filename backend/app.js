@@ -1,5 +1,5 @@
 
-// OR using CommonJS (require)
+// using CommonJS (require) for DNS Setup
 const dns = require('node:dns');
 dns.setServers(['1.1.1.1', '8.8.8.8']);
 
@@ -25,6 +25,6 @@ app.get('/',(req,res)=>{
 
 app.use('/students',studentsRoute)
 app.listen(PORT, () => {
-    console.log("Server Running Successfully")
+    console.log(`Server Running Successfully on http://localhost:${PORT}`)
 
 })
